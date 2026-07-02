@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - FinPulse AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Geist:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#69756b",
+                      "on-secondary-container": "#23703d",
+                      "surface-container-highest": "#e5e1e7",
+                      "on-primary-fixed-variant": "#005324",
+                      "inverse-on-surface": "#f4eff5",
+                      "primary-container": "#00843d",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#006d31",
+                      "primary": "#00682f",
+                      "inverse-primary": "#71dc8a",
+                      "outline": "#6e7a6e",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#00210b",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1f",
+                      "on-secondary-fixed-variant": "#005226",
+                      "on-primary-fixed": "#00210a",
+                      "on-surface": "#1c1b1f",
+                      "surface-variant": "#e5e1e7",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#bdcabb",
+                      "on-tertiary-fixed": "#131e17",
+                      "surface-container-low": "#f7f2f8",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#d9e6da",
+                      "primary-fixed-dim": "#71dc8a",
+                      "on-primary-container": "#e7ffe6",
+                      "on-tertiary-container": "#effcf0",
+                      "background": "#fdf8fd",
+                      "secondary": "#1e6c3a",
+                      "surface-container-high": "#ebe7ec",
+                      "surface-container": "#f1ecf2",
+                      "secondary-fixed": "#a6f4b4",
+                      "on-surface-variant": "#3e4a3e",
+                      "on-tertiary-fixed-variant": "#3e4a41",
+                      "surface-bright": "#fdf8fd",
+                      "primary-fixed": "#8ef9a4",
+                      "tertiary-fixed-dim": "#bdcabe",
+                      "surface": "#fdf8fd",
+                      "tertiary": "#515c53",
+                      "secondary-fixed-dim": "#8ad89a",
+                      "surface-dim": "#ddd9de",
+                      "secondary-container": "#a3f1b2",
+                      "inverse-surface": "#313034"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-md": "12px",
+                      "margin-mobile": "20px",
+                      "stack-lg": "24px",
+                      "gutter": "16px",
+                      "stack-sm": "4px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-surface dark:bg-background flat no shadows flex justify-between items-center w-full px-margin-mobile py-stack-lg hidden md:flex">
+<div class="flex items-center gap-gutter">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional Indian male in his late 20s. He is smiling slightly, exuding confidence and approachability. The lighting is soft and natural, emphasizing a bright, modern, banking-grade aesthetic. The color palette is clean, with crisp whites and subtle cool tones. The image captures a sense of trustworthy financial management in a premium fintech app environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsa6vMytZVmkqxfr_j7cSU5r4SjN0No6Sk_sMDkVB8IoAPXCZ7AzbA05o5mw8VSDRIr3rmerv9k_57m-puI-Cz8rZVnuDEDpBn1yeEozUHJSO4iKqmbm1pKUC7pcWOVXOk-5frapO9L9kYtEALAYFEgDdJWCwMSU_1m0SxDyHSwyMFctu3PZbDq4UkBjnkyHcDK8fUInm31r91hephFhEAV6vqubtkQFsnS4p6mPicd_05CIAFl02o"/>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Good Morning</p>
+<h1 class="text-headline-lg font-headline-lg text-primary font-bold">Rahul</h1>
+</div>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Mobile Top Header (Fallback if TopAppBar hidden on md) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile py-stack-md bg-surface z-40 sticky top-0">
+<div class="flex items-center gap-gutter">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional Indian male in his late 20s. He is smiling slightly, exuding confidence and approachability. The lighting is soft and natural, emphasizing a bright, modern, banking-grade aesthetic. The color palette is clean, with crisp whites and subtle cool tones. The image captures a sense of trustworthy financial management in a premium fintech app environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMzoUgtVPOzQO4Nemp06sJV1RCxq-fAIa04M9lRoiZQi0qARlB3k06nmxWF_DE9dInhYrOWYWmksPCA3xOdbwc6aM2wJFut6UCkfN5LaLtHMdfN74ux2g1-KAqnpyxJfa49p_1ANzI_XlOP0O-nNnaCw8HFG5pAuL6teAVWnIpxwx3ncpuCmMF7NKxQfO1wQFhEGqBm2LduysiayUlzFRoOudfF7C31mpkPtRNe98cndoxt2hBtpNW"/>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Good Morning</p>
+<h1 class="text-title-md font-title-md font-bold text-primary">Rahul</h1>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-lowest shadow-[0px_4px_20px_rgba(0,0,0,0.05)] text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto px-margin-mobile md:px-margin-desktop pb-[100px] md:pb-stack-lg max-w-5xl mx-auto w-full space-y-stack-lg pt-stack-md">
+<!-- Financial Health & AI Summary Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Health Score Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] md:col-span-1 flex flex-col items-center justify-center relative overflow-hidden border border-[#E0E0E0] md:border-none">
+<h2 class="text-title-md font-title-md w-full text-left mb-stack-md text-on-surface">Financial Health</h2>
+<div class="relative w-40 h-40 flex items-center justify-center mb-stack-sm">
+<!-- Progress Ring Background -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#E5E1E7" stroke-linecap="round" stroke-width="8"></circle>
+<!-- Progress Ring Active -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="40" stroke="#00682f" stroke-dasharray="251.2" stroke-dashoffset="45.2" stroke-linecap="round" stroke-width="8" transform="rotate(-90 50 50)"></circle>
+</svg>
+<div class="flex flex-col items-center justify-center z-10">
+<span class="text-display-lg font-display-lg text-primary leading-none">82</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="text-center">
+<p class="text-title-md font-title-md text-on-surface">Excellent</p>
+<p class="text-label-sm font-label-sm text-primary flex items-center justify-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                        +4 this month
+                    </p>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-gutter">
+<!-- AI Summary Card -->
+<div class="bg-[#effcf0] rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-start gap-gutter border border-primary-container/10 flex-1">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-primary-container mb-stack-sm">AI Insights</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Your financial health improved because your savings increased by <strong class="text-primary-container font-semibold">18%</strong>. Maintaining this trend will optimize your year-end goals.</p>
+</div>
+</div>
+<!-- Quick Action Grid -->
+<div class="grid grid-cols-4 gap-gutter flex-1">
+<button class="bg-surface-container-lowest rounded-[16px] p-stack-md flex flex-col items-center justify-center gap-stack-sm shadow-[0px_4px_20px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:bg-surface-container-low border border-[#E0E0E0] md:border-none">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<span class="text-label-sm font-label-sm text-center text-on-surface-variant">AI Assistant</span>
+</button>
+<button class="bg-surface-container-lowest rounded-[16px] p-stack-md flex flex-col items-center justify-center gap-stack-sm shadow-[0px_4px_20px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:bg-surface-container-low border border-[#E0E0E0] md:border-none">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<span class="text-label-sm font-label-sm text-center text-on-surface-variant">Loan Check</span>
+</button>
+<button class="bg-surface-container-lowest rounded-[16px] p-stack-md flex flex-col items-center justify-center gap-stack-sm shadow-[0px_4px_20px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:bg-surface-container-low border border-[#E0E0E0] md:border-none">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">pie_chart</span>
+</div>
+<span class="text-label-sm font-label-sm text-center text-on-surface-variant">Analysis</span>
+</button>
+<button class="bg-surface-container-lowest rounded-[16px] p-stack-md flex flex-col items-center justify-center gap-stack-sm shadow-[0px_4px_20px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:bg-surface-container-low border border-[#E0E0E0] md:border-none">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">track_changes</span>
+</div>
+<span class="text-label-sm font-label-sm text-center text-on-surface-variant">Goals</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Financial Overview 2x2 Grid -->
+<section>
+<h2 class="text-title-md font-title-md text-on-surface mb-stack-md">Financial Overview</h2>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Income -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col border border-[#E0E0E0] md:border-none">
+<div class="flex items-center gap-2 mb-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="text-label-sm font-label-sm">Income</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">₹90,000</p>
+</div>
+<!-- Expenses -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col border border-[#E0E0E0] md:border-none">
+<div class="flex items-center gap-2 mb-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span class="text-label-sm font-label-sm">Expenses</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">₹63,000</p>
+</div>
+<!-- Savings -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col border border-[#E0E0E0] md:border-none relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-primary-container/10 rounded-bl-full flex items-start justify-end p-2">
+<span class="material-symbols-outlined text-primary-container text-[16px]">trending_up</span>
+</div>
+<div class="flex items-center gap-2 mb-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+<span class="text-label-sm font-label-sm">Savings</span>
+</div>
+<p class="text-title-md font-title-md text-primary">₹27,000</p>
+</div>
+<!-- EMI -->
+<div class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col border border-[#E0E0E0] md:border-none">
+<div class="flex items-center gap-2 mb-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span class="text-label-sm font-label-sm">EMI</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">₹8,000</p>
+</div>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-[#E0E0E0] md:border-none">
+<div class="flex justify-between items-center mb-stack-lg">
+<h2 class="text-title-md font-title-md text-on-surface">Recent Transactions</h2>
+<button class="text-label-sm font-label-sm text-primary hover:underline">View All</button>
+</div>
+<div class="space-y-stack-md">
+<!-- Transaction 1 -->
+<div class="flex items-center justify-between p-stack-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">local_cafe</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Starbucks</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full mt-1 inline-block">Food &amp; Dining</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface font-medium">-₹450</p>
+</div>
+<!-- Transaction 2 -->
+<div class="flex items-center justify-between p-stack-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Amazon</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full mt-1 inline-block">Shopping</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface font-medium">-₹2,100</p>
+</div>
+<!-- Transaction 3 -->
+<div class="flex items-center justify-between p-stack-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Rent</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full mt-1 inline-block">Housing</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface font-medium">-₹18,000</p>
+</div>
+<!-- Transaction 4 -->
+<div class="flex items-center justify-between p-stack-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Salary</p>
+<span class="text-label-sm font-label-sm text-primary bg-primary-container/10 px-2 py-0.5 rounded-full mt-1 inline-block">Income</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-primary font-semibold">+₹90,000</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-stack-md bg-surface dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] shadow-lg rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-5 py-1.5 active:scale-95 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm mt-1 hidden">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 active:scale-95 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="text-label-sm font-label-sm mt-1 hidden">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 active:scale-95 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1 hidden">AI Assistant</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 active:scale-95 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">track_changes</span>
+<span class="text-label-sm font-label-sm mt-1 hidden">Goals</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 active:scale-95 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="text-label-sm font-label-sm mt-1 hidden">Profile</span>
+</button>
+</nav>
+</body></html>

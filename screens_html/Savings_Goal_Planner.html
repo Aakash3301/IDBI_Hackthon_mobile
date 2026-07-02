@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPulse AI - Savings Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#69756b",
+                        "on-secondary-container": "#23703d",
+                        "surface-container-highest": "#e5e1e7",
+                        "on-primary-fixed-variant": "#005324",
+                        "inverse-on-surface": "#f4eff5",
+                        "primary-container": "#00843d",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006d31",
+                        "primary": "#00682f",
+                        "inverse-primary": "#71dc8a",
+                        "outline": "#6e7a6e",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#00210b",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1c1b1f",
+                        "on-secondary-fixed-variant": "#005226",
+                        "on-primary-fixed": "#00210a",
+                        "on-surface": "#1c1b1f",
+                        "surface-variant": "#e5e1e7",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bdcabb",
+                        "on-tertiary-fixed": "#131e17",
+                        "surface-container-low": "#f7f2f8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#d9e6da",
+                        "primary-fixed-dim": "#71dc8a",
+                        "on-primary-container": "#e7ffe6",
+                        "on-tertiary-container": "#effcf0",
+                        "background": "#fdf8fd",
+                        "secondary": "#1e6c3a",
+                        "surface-container-high": "#ebe7ec",
+                        "surface-container": "#f1ecf2",
+                        "secondary-fixed": "#a6f4b4",
+                        "on-surface-variant": "#3e4a3e",
+                        "on-tertiary-fixed-variant": "#3e4a41",
+                        "surface-bright": "#fdf8fd",
+                        "primary-fixed": "#8ef9a4",
+                        "tertiary-fixed-dim": "#bdcabe",
+                        "surface": "#fdf8fd",
+                        "tertiary": "#515c53",
+                        "secondary-fixed-dim": "#8ad89a",
+                        "surface-dim": "#ddd9de",
+                        "secondary-container": "#a3f1b2",
+                        "inverse-surface": "#313034"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-md": "12px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md pb-[100px] md:pb-0">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile py-stack-lg bg-surface dark:bg-background md:hidden sticky top-0 z-40">
+<div class="flex items-center gap-gutter">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a person looking confident, lit with soft natural light, set against a clean, out-of-focus modern office background. High resolution, clear details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKql8WQejJQSEcyAUX9TMPPbWkEt6inT0e98DZ99k-QKN8BxfRkxXr5FOdguO_MXgmZtAUQKPS6IRqbSe6bLhHTvnAhylHo7wdd8FSOucBRwC2HByHCkRpd2gXa-2M6yK_CFjUyNqPavANMFkefaI8EFuEjUoLmCW448xRltRZLqwY9S4BafpPTm_Xex6fgDYU0dx9E8OY7NYspcKJ4bsKSwZ3yIh3riqDc3cOjs3Ki7DEBzVWvgU7"/>
+</div>
+<h1 class="text-title-md font-title-md font-bold text-primary dark:text-primary-fixed">FinPulse AI</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity p-2 rounded-full active:opacity-70 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Desktop Sidebar/Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-surface shadow-[4px_0px_24px_rgba(0,0,0,0.02)] flex-col z-50">
+<div class="p-stack-lg flex items-center gap-stack-md border-b border-surface-variant/30">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a person looking confident, lit with soft natural light, set against a clean, out-of-focus modern office background. High resolution, clear details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6NmeE-1qmDF4x1VaXBj5kWdkRf6Sj3Qj56INxbIjVCH2RrtWuTwE55S_7YZPihQ-AoUmBktsSyixrQ9u7cmEaZdFMGtvdpRMOZ5D8lGCudLQ6tnpHSampkEj7f0FaNvfPNnNSKN9jMHPlezIvBJLWCjOTctbKEGD9z2TNf_CeWG51NZrKJFwVTC9jTgE3GVLp9S0z20ncvmDVrUP_eMtkCszHYKcJR5c02SlelV5-5qSjkyFMGcFj"/>
+</div>
+<h1 class="text-title-md font-title-md font-bold text-primary">FinPulse AI</h1>
+</div>
+<div class="flex-1 overflow-y-auto py-stack-lg px-gutter space-y-stack-sm">
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-title-md text-[14px]">Home</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-title-md text-[14px]">Analytics</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-title-md text-[14px]">AI Assistant</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">track_changes</span>
+<span class="font-title-md text-[14px]">Goals</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-title-md text-[14px]">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg space-y-stack-lg">
+<!-- Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-background">Savings Goals</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Track and manage your financial milestones.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full hover:opacity-90 transition-opacity shadow-[0px_4px_12px_rgba(0,104,47,0.2)]">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-sm text-[14px]">Create New Goal</span>
+</button>
+</div>
+<!-- Goal Selection Grid -->
+<section class="space-y-stack-md">
+<h3 class="text-title-md font-title-md text-on-background">Active Goals</h3>
+<div class="flex overflow-x-auto no-scrollbar gap-gutter pb-4 md:grid md:grid-cols-5 md:gap-stack-md md:pb-0">
+<!-- Active Goal Filter (Car) -->
+<button class="min-w-[120px] md:min-w-0 p-stack-md rounded-[20px] border-[1.5px] border-primary bg-primary-container/10 flex flex-col items-center justify-center gap-2 transition-all">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<span class="text-body-md font-body-md font-medium text-primary">Car</span>
+</button>
+<!-- Inactive Goals -->
+<button class="min-w-[120px] md:min-w-0 p-stack-md rounded-[20px] border border-surface-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<span class="text-body-md font-body-md text-on-surface">House</span>
+</button>
+<button class="min-w-[120px] md:min-w-0 p-stack-md rounded-[20px] border border-surface-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<span class="text-body-md font-body-md text-on-surface">Vacation</span>
+</button>
+<button class="min-w-[120px] md:min-w-0 p-stack-md rounded-[20px] border border-surface-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-body-md font-body-md text-on-surface">Education</span>
+</button>
+<button class="min-w-[120px] md:min-w-0 p-stack-md rounded-[20px] border border-surface-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<span class="text-body-md font-body-md text-on-surface text-center leading-tight">Emergency</span>
+</button>
+</div>
+</section>
+<!-- Bento Layout for Goal Details -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- Main Goal Detail Card -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-surface-variant/50 relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container rounded-full opacity-20 blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-background">New Car Fund</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Target Date: Dec 2025</p>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8 relative z-10">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Current Progress</p>
+<p class="text-display-lg font-display-lg text-on-background font-bold tracking-tight">₹3,00,000</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Target Amount</p>
+<p class="text-title-md font-title-md text-on-surface mt-2">₹12,00,000</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-2 relative z-10">
+<div class="flex justify-between text-body-md font-body-md text-on-surface-variant">
+<span>25% Completed</span>
+<span>₹9,00,000 Remaining</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000 ease-out w-[25%] relative overflow-hidden">
+<!-- Shimmer effect -->
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="bg-surface-container-low rounded-[24px] p-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.02)] border border-surface-variant/30 flex flex-col justify-between">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h4 class="text-title-md font-title-md text-on-background">AI Recommendation</h4>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface leading-relaxed mb-6">
+                    Increasing your monthly contribution by <span class="font-semibold text-primary">₹5,000</span> will help you reach your goal <span class="font-semibold">4 months earlier</span>.
+                </p>
+<button class="w-full py-3 rounded-xl bg-surface-container-lowest border border-primary text-primary font-title-md text-[14px] hover:bg-primary hover:text-on-primary transition-all duration-300">
+                    Apply Suggestion
+                </button>
+</div>
+</div>
+</main>
+<!-- Mobile FAB -->
+<button class="md:hidden fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-[16px] shadow-[0px_4px_12px_rgba(0,104,47,0.3)] flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-stack-md bg-surface dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-sm font-label-sm mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-5 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">track_changes</span>
+<span class="text-label-sm font-label-sm mt-1">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</body></html>

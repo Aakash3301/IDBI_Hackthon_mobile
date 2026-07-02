@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Financial Assistant - FinPulse AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#69756b",
+                        "on-secondary-container": "#23703d",
+                        "surface-container-highest": "#e5e1e7",
+                        "on-primary-fixed-variant": "#005324",
+                        "inverse-on-surface": "#f4eff5",
+                        "primary-container": "#00843d",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006d31",
+                        "primary": "#00682f",
+                        "inverse-primary": "#71dc8a",
+                        "outline": "#6e7a6e",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#00210b",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1c1b1f",
+                        "on-secondary-fixed-variant": "#005226",
+                        "on-primary-fixed": "#00210a",
+                        "on-surface": "#1c1b1f",
+                        "surface-variant": "#e5e1e7",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bdcabb",
+                        "on-tertiary-fixed": "#131e17",
+                        "surface-container-low": "#f7f2f8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#d9e6da",
+                        "primary-fixed-dim": "#71dc8a",
+                        "on-primary-container": "#e7ffe6",
+                        "on-tertiary-container": "#effcf0",
+                        "background": "#fdf8fd",
+                        "secondary": "#1e6c3a",
+                        "surface-container-high": "#ebe7ec",
+                        "surface-container": "#f1ecf2",
+                        "secondary-fixed": "#a6f4b4",
+                        "on-surface-variant": "#3e4a3e",
+                        "on-tertiary-fixed-variant": "#3e4a41",
+                        "surface-bright": "#fdf8fd",
+                        "primary-fixed": "#8ef9a4",
+                        "tertiary-fixed-dim": "#bdcabe",
+                        "surface": "#fdf8fd",
+                        "tertiary": "#515c53",
+                        "secondary-fixed-dim": "#8ad89a",
+                        "surface-dim": "#ddd9de",
+                        "secondary-container": "#a3f1b2",
+                        "inverse-surface": "#313034"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-md": "12px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md h-full flex flex-col antialiased">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-margin-mobile py-stack-lg bg-surface shrink-0 fixed top-0 z-10 w-full h-[72px]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A polished corporate headshot of a young professional in a light-filled modern office, signaling a premium user avatar for a banking-grade application. Soft, highly diffused light with a clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHmiTuuWLlcXtuNfkABmpdUU55a4mk1N-irOGe5UtDQ9FeLzQnI7kiE2lEX6sT3LQln2gwNkLuWSBR7_lNyB-SE3FgAV4gpltqiOfKfjZ8eVnHaZjZhE2mjnFOIKNF8ktP_YCMvdP2IW19IslMQc4YAtl2SRrJggeid4Sew3ZRadO-FAG2T8sVxupxHzDfCZC3C5u9imSgL6skfve9X6Ww8Pc6vlhmK2Tk8kC-SXSuILtIXHBJwKPp"/>
+</div>
+</div>
+<div class="text-title-md font-title-md font-bold text-primary tracking-tight">FinPulse AI</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity p-2 active:opacity-70 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-margin-mobile pt-[96px] pb-[200px] md:pb-[140px] flex flex-col gap-stack-lg w-full max-w-[800px] mx-auto">
+<!-- Intro Message -->
+<div class="flex flex-col items-center justify-center py-8 text-center space-y-4">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[32px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h1 class="text-title-md font-title-md text-on-surface">Hello, how can I help you today?</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Your personal banking-grade financial assistant.</p>
+</div>
+</div>
+<!-- Date separator -->
+<div class="flex justify-center">
+<span class="text-label-sm font-label-sm text-outline px-3 py-1 bg-surface-container-lowest rounded-full shadow-sm">Today</span>
+</div>
+<!-- Chat Bubble: User -->
+<div class="flex justify-end mb-2">
+<div class="bg-primary text-on-primary rounded-[24px] rounded-tr-[4px] px-5 py-3 max-w-[85%] shadow-[0px_4px_20px_rgba(0,0,0,0.05)]">
+<p class="text-body-lg font-body-lg">Can I afford an iPhone 15?</p>
+</div>
+</div>
+<!-- Chat Bubble: AI -->
+<div class="flex justify-start mb-2 items-end gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mb-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant text-on-surface rounded-[24px] rounded-tl-[4px] p-5 max-w-[85%] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] space-y-4">
+<p class="text-body-lg font-body-lg">Based on your current savings of <span class="font-semibold">$4,200</span> and your upcoming EMI obligations, I recommend waiting for <span class="text-primary font-semibold">2 more months</span>.</p>
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30">
+<div class="flex justify-between text-body-md font-body-md mb-2">
+<span class="text-on-surface-variant">Target (iPhone 15 Pro)</span>
+<span class="font-medium">$1,099</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md mb-3">
+<span class="text-on-surface-variant">Safe Discretionary Budget</span>
+<span class="font-medium text-error">$650</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-2 text-right">60% of goal</p>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">If you purchase it now, your emergency fund will drop below the recommended 3-month threshold.</p>
+</div>
+</div>
+</main>
+<!-- Input Area Fixed Bottom -->
+<div class="fixed bottom-[80px] md:bottom-0 left-0 w-full bg-surface pt-4 pb-6 px-margin-mobile border-t-0 shadow-[0px_-10px_30px_rgba(0,0,0,0.02)] z-40">
+<div class="max-w-[800px] mx-auto">
+<!-- Suggested Prompts -->
+<div class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide snap-x">
+<button class="snap-start shrink-0 bg-surface-container-low hover:bg-surface-container-high text-on-surface text-body-md font-body-md px-4 py-2 rounded-full border border-outline-variant/50 transition-colors whitespace-nowrap">
+                    How to save more?
+                </button>
+<button class="snap-start shrink-0 bg-surface-container-low hover:bg-surface-container-high text-on-surface text-body-md font-body-md px-4 py-2 rounded-full border border-outline-variant/50 transition-colors whitespace-nowrap">
+                    My credit score?
+                </button>
+<button class="snap-start shrink-0 bg-surface-container-low hover:bg-surface-container-high text-on-surface text-body-md font-body-md px-4 py-2 rounded-full border border-outline-variant/50 transition-colors whitespace-nowrap">
+                    Best mutual funds?
+                </button>
+</div>
+<!-- Input Box -->
+<div class="relative flex items-center bg-surface-container-lowest border border-outline-variant rounded-[24px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all p-1">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-lg font-body-lg text-on-surface placeholder:text-on-surface-variant px-2 h-12" placeholder="Ask anything about your finances..." type="text"/>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors shadow-sm m-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+</button>
+</div>
+<p class="text-center text-[10px] text-on-surface-variant mt-3 opacity-60">FinPulse AI can make mistakes. Verify important financial decisions.</p>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] pb-safe h-[80px]">
+<div class="flex justify-around items-center px-margin-mobile py-stack-md h-full">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="insights">insights</span>
+<span class="text-label-sm font-label-sm">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1.5 active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy" data-weight="fill" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-label-sm font-label-sm font-bold">AI Assistant</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="track_changes">track_changes</span>
+<span class="text-label-sm font-label-sm">Goals</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1.5 hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</button>
+</div>
+</nav>
+<!-- Desktop Side Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-[72px] h-[calc(100vh-72px)] w-[240px] bg-surface shadow-[4px_0px_20px_rgba(0,0,0,0.02)] z-40 p-4 border-r border-surface-variant">
+<div class="flex flex-col gap-2 mt-4">
+<button class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-colors text-left">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-body-md font-body-md font-medium">Home</span>
+</button>
+<button class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-colors text-left">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="text-body-md font-body-md font-medium">Analytics</span>
+</button>
+<button class="flex items-center gap-3 bg-secondary-container text-on-secondary-container px-4 py-3 rounded-lg text-left shadow-sm">
+<span class="material-symbols-outlined" data-icon="smart_toy" data-weight="fill" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-body-md font-body-md font-bold">AI Assistant</span>
+</button>
+<button class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-colors text-left">
+<span class="material-symbols-outlined" data-icon="track_changes">track_changes</span>
+<span class="text-body-md font-body-md font-medium">Goals</span>
+</button>
+<button class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-colors text-left">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-body-md font-body-md font-medium">Profile</span>
+</button>
+</div>
+</nav>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPulse AI - Initialization</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&amp;family=Inter:wght@400&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#69756b",
+                    "on-secondary-container": "#23703d",
+                    "surface-container-highest": "#e5e1e7",
+                    "on-primary-fixed-variant": "#005324",
+                    "inverse-on-surface": "#f4eff5",
+                    "primary-container": "#00843d",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#006d31",
+                    "primary": "#00682f",
+                    "inverse-primary": "#71dc8a",
+                    "outline": "#6e7a6e",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00210b",
+                    "on-primary": "#ffffff",
+                    "on-background": "#1c1b1f",
+                    "on-secondary-fixed-variant": "#005226",
+                    "on-primary-fixed": "#00210a",
+                    "on-surface": "#1c1b1f",
+                    "surface-variant": "#e5e1e7",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bdcabb",
+                    "on-tertiary-fixed": "#131e17",
+                    "surface-container-low": "#f7f2f8",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#d9e6da",
+                    "primary-fixed-dim": "#71dc8a",
+                    "on-primary-container": "#e7ffe6",
+                    "on-tertiary-container": "#effcf0",
+                    "background": "#fdf8fd",
+                    "secondary": "#1e6c3a",
+                    "surface-container-high": "#ebe7ec",
+                    "surface-container": "#f1ecf2",
+                    "secondary-fixed": "#a6f4b4",
+                    "on-surface-variant": "#3e4a3e",
+                    "on-tertiary-fixed-variant": "#3e4a41",
+                    "surface-bright": "#fdf8fd",
+                    "primary-fixed": "#8ef9a4",
+                    "tertiary-fixed-dim": "#bdcabe",
+                    "surface": "#fdf8fd",
+                    "tertiary": "#515c53",
+                    "secondary-fixed-dim": "#8ad89a",
+                    "surface-dim": "#ddd9de",
+                    "secondary-container": "#a3f1b2",
+                    "inverse-surface": "#313034"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "stack-md": "12px",
+                    "margin-mobile": "20px",
+                    "stack-lg": "24px",
+                    "gutter": "16px",
+                    "stack-sm": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "title-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* High-end FinTech Ambient Glow Animation */
+        @keyframes ambientGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 104, 47, 0.05); }
+            50% { box-shadow: 0 0 40px rgba(0, 104, 47, 0.15); }
+            100% { box-shadow: 0 0 20px rgba(0, 104, 47, 0.05); }
+        }
+        .animate-ambient-glow {
+            animation: ambientGlow 4s infinite ease-in-out;
+        }
+
+        /* Sequential Pulse Loading */
+        @keyframes seqPulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .dot-1 { animation: seqPulse 1.5s infinite ease-in-out; }
+        .dot-2 { animation: seqPulse 1.5s infinite ease-in-out 0.3s; }
+        .dot-3 { animation: seqPulse 1.5s infinite ease-in-out 0.6s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest h-screen w-screen flex flex-col items-center justify-between overflow-hidden relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Gradient -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-40 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-variant via-surface-container-lowest to-surface-container-lowest"></div>
+<!-- Top Spacer -->
+<div class="h-[15%] w-full"></div>
+<!-- Main Content Canvas -->
+<main class="flex flex-col items-center justify-center z-10 w-full max-w-md px-margin-mobile">
+<!-- Minimalist Financial Illustration Container -->
+<div class="w-64 h-64 mb-stack-lg relative rounded-full overflow-hidden flex items-center justify-center bg-surface animate-ambient-glow border border-outline-variant/20">
+<!-- Central Art -->
+<img class="w-full h-full object-cover mix-blend-multiply opacity-95 transition-opacity duration-1000 ease-in" data-alt="A highly polished, minimalist 3D illustration of a smooth, floating metallic sphere wrapped in glowing, translucent line charts and soft ambient light. The aesthetic is modern corporate fintech, conveying banking-grade security and advanced artificial intelligence. The color palette features pristine white, soft matte silver, and subtle, precise accents of deep emerald green. The lighting is studio quality and high-key, creating a sense of pristine financial clarity, security, and calm intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnzCpJ_OOBUDuXibUd7nl6IAzLw6NoNJRxcCYBIkgd9uJOaPQCpd7WyZ6fpy1JP9txcUNWprw79PmYRJX7wMkN3rvSDx0iQvIujg2NAs5fBbzqIThdvLNN_PhA7wunCPZ3QNBxQNl1iyvbcPUY5H1OnyAnYj2Ol8pq3p9iPgj1pG8J1QyfK298Ahk1qDCojphegCFUw5CYHVqv9X1krnhS9UqOk1xv8vbimHccFNs4sD-wuL0U-yAS"/>
+<!-- Subtle AI Pulse Ring -->
+<div class="absolute inset-0 border-[1px] border-primary/20 rounded-full animate-ping [animation-duration:3s]"></div>
+</div>
+<!-- Branding Stack -->
+<div class="flex flex-col items-center text-center space-y-stack-sm">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">
+                FinPulse AI
+            </h1>
+<p class="font-title-md text-title-md text-on-surface-variant">
+                Powered by AI
+            </p>
+</div>
+</main>
+<!-- Bottom Loading Section -->
+<div class="h-[20%] flex flex-col justify-end items-center pb-margin-desktop z-10 w-full">
+<!-- Dot Indicator -->
+<div class="flex space-x-3 items-center mb-stack-md">
+<div class="w-2.5 h-2.5 rounded-full bg-primary dot-1"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary dot-2"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary dot-3"></div>
+</div>
+<!-- Status Text -->
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest">
+            Securing Connection
+        </p>
+</div>
+</body></html>

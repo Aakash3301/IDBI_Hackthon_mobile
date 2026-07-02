@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPulse AI - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Geist:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#69756b",
+                      "on-secondary-container": "#23703d",
+                      "surface-container-highest": "#e5e1e7",
+                      "on-primary-fixed-variant": "#005324",
+                      "inverse-on-surface": "#f4eff5",
+                      "primary-container": "#00843d",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#006d31",
+                      "primary": "#00682f",
+                      "inverse-primary": "#71dc8a",
+                      "outline": "#6e7a6e",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#00210b",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1c1b1f",
+                      "on-secondary-fixed-variant": "#005226",
+                      "on-primary-fixed": "#00210a",
+                      "on-surface": "#1c1b1f",
+                      "surface-variant": "#e5e1e7",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#bdcabb",
+                      "on-tertiary-fixed": "#131e17",
+                      "surface-container-low": "#f7f2f8",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#d9e6da",
+                      "primary-fixed-dim": "#71dc8a",
+                      "on-primary-container": "#e7ffe6",
+                      "on-tertiary-container": "#effcf0",
+                      "background": "#fdf8fd",
+                      "secondary": "#1e6c3a",
+                      "surface-container-high": "#ebe7ec",
+                      "surface-container": "#f1ecf2",
+                      "secondary-fixed": "#a6f4b4",
+                      "on-surface-variant": "#3e4a3e",
+                      "on-tertiary-fixed-variant": "#3e4a41",
+                      "surface-bright": "#fdf8fd",
+                      "primary-fixed": "#8ef9a4",
+                      "tertiary-fixed-dim": "#bdcabe",
+                      "surface": "#fdf8fd",
+                      "tertiary": "#515c53",
+                      "secondary-fixed-dim": "#8ad89a",
+                      "surface-dim": "#ddd9de",
+                      "secondary-container": "#a3f1b2",
+                      "inverse-surface": "#313034"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-md": "12px",
+                      "margin-mobile": "20px",
+                      "stack-lg": "24px",
+                      "gutter": "16px",
+                      "stack-sm": "4px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased md:items-center md:justify-center">
+<!-- Top Navigation (Suppressed on Linear/Transactional Screens, but Brand Logo is needed) -->
+<header class="w-full px-margin-mobile py-stack-lg flex items-center justify-between md:hidden">
+<div class="text-title-md font-title-md font-bold text-primary">FinPulse AI</div>
+</header>
+<main class="flex-1 flex flex-col px-margin-mobile pt-stack-lg pb-stack-lg md:w-[480px] md:bg-surface-container-lowest md:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] md:rounded-[24px] md:px-margin-desktop md:py-margin-desktop md:flex-none">
+<!-- Brand Logo for Desktop Context within Card -->
+<div class="hidden md:block text-title-md font-title-md font-bold text-primary mb-stack-lg text-center">FinPulse AI</div>
+<div class="flex-1 flex flex-col justify-center">
+<!-- Header -->
+<div class="mb-stack-lg">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface mb-stack-sm md:text-headline-lg md:font-headline-lg">Welcome back</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Log in to access your financial dashboard.</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-stack-lg">
+<!-- Input Group -->
+<div class="relative">
+<!-- Floating Label Implementation -->
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-on-surface-variant font-body-lg">
+                            +91 <span class="mx-2 border-r border-outline-variant h-5"></span>
+</div>
+<input class="block w-full rounded-[12px] border-outline-variant bg-transparent px-4 pb-2.5 pt-6 text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none peer pl-[72px]" id="mobile" placeholder=" " required="" type="tel"/>
+<label class="absolute text-body-md text-on-surface-variant duration-200 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-[72px] peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3" for="mobile">Mobile Number</label>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary rounded-[12px] h-[56px] flex items-center justify-center text-title-md font-title-md transition-shadow active:scale-[0.98] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:bg-surface-tint" type="button">
+                    Get OTP
+                </button>
+<!-- Secondary Action (Disabled State representation for 'Continue') -->
+<button class="w-full bg-surface-container border-[1.5px] border-outline-variant text-on-surface-variant rounded-[12px] h-[56px] flex items-center justify-center text-title-md font-title-md opacity-50 cursor-not-allowed" disabled="" type="button">
+                    Continue
+                </button>
+</form>
+</div>
+<!-- Footer Badge -->
+<div class="mt-auto pt-stack-lg flex justify-center items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Secure Banking</span>
+</div>
+</main>
+</body></html>
