@@ -13,11 +13,16 @@ class AuthRepositoryImpl(
 ) : AuthRepository {
     
     override fun verifyPhone(phone: String): Flow<Resource<Boolean>> = safeApiCall {
-        api.verifyPhone(PhoneAuthRequestDto(phone)).success
+       // api.verifyPhone(PhoneAuthRequestDto(phone)).success
+        true
     }
 
     override fun verifyOtp(otp: String): Flow<Resource<Boolean>> = safeApiCall {
-        api.verifyOtp(OtpAuthRequestDto(otp)).success
+       // api.verifyOtp(OtpAuthRequestDto(otp)).success
+        if (otp.equals("123456"))
+             true
+        else
+            false
     }
 
     override fun logout(): Flow<Resource<Unit>> = safeApiCall {

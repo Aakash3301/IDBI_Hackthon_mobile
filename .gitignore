@@ -1,19 +1,74 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IntelliJ / Android Studio
+.idea
 *.iml
-.kotlin
+*.iws
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+.idea/caches
+.idea/modules.xml
+.idea/navEditor.xml
+.idea/modules/
+
+# Gradle
 .gradle
 **/build/
-xcuserdata
 !src/**/build/
+
+# Android
 local.properties
-.idea
-.DS_Store
-captures
-.externalNativeBuild
 .cxx
+.externalNativeBuild
+captures
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+lint/
+lint-baseline.xml
+
+# Keystore files (NEVER commit these!)
+*.jks
+*.keystore
+keystore.properties
+
+# Kotlin / KMP
+.kotlin
+.kotlin_module
+
+# iOS / Xcode
+xcuserdata
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+**/xcshareddata/WorkspaceSettings.xcsettings
+DerivedData/
+Pods/
+.swiftpm/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Keep essential Xcode project files
 *.xcodeproj/*
 !*.xcodeproj/project.pbxproj
 !*.xcodeproj/xcshareddata/
 !*.xcodeproj/project.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
-**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Web/NPM
 node_modules/
+npm-debug.log
+yarn-error.log
